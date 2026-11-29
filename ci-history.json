@@ -1,7 +1,5 @@
-{"updated":"2026-11-28T23:52:01Z",
+{"updated":"2026-11-29T00:12:19Z",
 "ci":[
-{"id":33307798795,"at":"2026-08-30T10:59:48Z","sha":"c424c620a","title":"chore: share agent configuration across harnesses","pr":null,"conclusion":"failure","attempt":1,"jobs":{"cross-build (armv7) + artifact assertions":96},"failed":["host checks (NOT a device gate)"]},
-{"id":33331246356,"at":"2026-08-30T19:34:30Z","sha":"ddd75c6b1","title":"merge: align search and control materials","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33409582583,"at":"2026-08-31T15:38:13Z","sha":"69f1f4309","title":"Harden privacy-aware product telemetry","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33444202890,"at":"2026-08-31T22:01:11Z","sha":"67b615153","title":"Add privacy-safe telemetry context","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33500750120,"at":"2026-09-01T11:06:08Z","sha":"446f64c7d","title":"fix(abr): make adaptive transitions transactional","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
@@ -6233,7 +6231,8 @@
 {"id":46101122134,"at":"2026-11-28T03:04:56Z","sha":"f3088630e","title":"player: focus Skip on marker offer so auto-skip countdown isn't cancelled","pr":1538,"conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":190,"Linux simulator build + launch":362,"macOS simulator build + launch":357,"Windows launcher syntax":26}},
 {"id":46125299500,"at":"2026-11-28T08:19:49Z","sha":"ded01cc9d","title":"Keyboard: drain the Wayland connection before raising the panel","pr":1608,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":362,"Windows launcher syntax":19,"macOS tests against bundled FFmpeg and ASS":233,"macOS simulator build + launch":321}},
 {"id":46139700378,"at":"2026-11-28T11:23:57Z","sha":"b1120371b","title":"Subtitles over a remux: place embedded cues by the anchor keyframe's fed time","pr":1609,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":311,"macOS tests against bundled FFmpeg and ASS":297,"macOS simulator build + launch":299,"Windows launcher syntax":18}},
-{"id":46203036395,"at":"2026-11-28T23:44:25Z","sha":"7fe8cc437","title":"input: keep the Magic Remote pointer hidden until it really moves","pr":1613,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":305,"Windows launcher syntax":21,"macOS simulator build + launch":413,"macOS tests against bundled FFmpeg and ASS":121}}
+{"id":46203036395,"at":"2026-11-28T23:44:25Z","sha":"7fe8cc437","title":"input: keep the Magic Remote pointer hidden until it really moves","pr":1613,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":305,"Windows launcher syntax":21,"macOS simulator build + launch":413,"macOS tests against bundled FFmpeg and ASS":121}},
+{"id":46204708603,"at":"2026-11-29T00:05:32Z","sha":"5f897c2ff","title":"ci: regenerate the serde_json certificate after merging main","pr":1586,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":221,"Windows launcher syntax":26,"Linux simulator build + launch":393,"macOS simulator build + launch":161}}
 ],
 "nightly":[
 {"id":35412511191,"at":"2026-09-19T01:23:39Z","sha":"6d0599e36","title":"ci: nightly runs as a dry run on the pull requests that change it","pr":140,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"plan today's nightly":10},"failed":["ARM build + gates / build + verify"]},
@@ -6561,7 +6560,8 @@
 {"day":"2026-08-26","wf":"ci","event":"push","runs":1,"failed":0,"jobs":{"cross-build (armv7) + artifact assertions":99,"host checks (NOT a device gate)":125},"longest":125},
 {"day":"2026-08-27","wf":"ci","event":"push","runs":1,"failed":0,"jobs":{"cross-build (armv7) + artifact assertions":96,"host checks (NOT a device gate)":108},"longest":108},
 {"day":"2026-08-28","wf":"ci","event":"push","runs":6,"failed":5,"jobs":{"cross-build (armv7) + artifact assertions":108,"host checks (NOT a device gate)":129},"longest":110},
-{"day":"2026-08-29","wf":"ci","event":"push","runs":3,"failed":3,"jobs":{"cross-build (armv7) + artifact assertions":109},"longest":109}
+{"day":"2026-08-29","wf":"ci","event":"push","runs":3,"failed":3,"jobs":{"cross-build (armv7) + artifact assertions":109},"longest":109},
+{"day":"2026-08-30","wf":"ci","event":"push","runs":2,"failed":2,"jobs":{"cross-build (armv7) + artifact assertions":96},"longest":96}
 ],
 "flaky":[
 {"run":40071490036,"at":"2026-10-24T06:58:17Z","sha":"f596f952d","pr":977,"job":"host unit tests (default features)","test":"plxnative_modules::app::bridge::home_retention_tests::home_worker_results_cross_the_addressed_dispatcher_ingest_once","fail":[1],"pass":[2]},
