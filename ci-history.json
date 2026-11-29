@@ -1,4 +1,4 @@
-{"updated":"2026-11-29T01:31:18Z",
+{"updated":"2026-11-29T01:37:36Z",
 "ci":[
 {"id":33409582583,"at":"2026-08-31T15:38:13Z","sha":"69f1f4309","title":"Harden privacy-aware product telemetry","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33444202890,"at":"2026-08-31T22:01:11Z","sha":"67b615153","title":"Add privacy-safe telemetry context","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
@@ -6235,7 +6235,8 @@
 {"id":46139700378,"at":"2026-11-28T11:23:57Z","sha":"b1120371b","title":"Subtitles over a remux: place embedded cues by the anchor keyframe's fed time","pr":1609,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":311,"macOS tests against bundled FFmpeg and ASS":297,"macOS simulator build + launch":299,"Windows launcher syntax":18}},
 {"id":46203036395,"at":"2026-11-28T23:44:25Z","sha":"7fe8cc437","title":"input: keep the Magic Remote pointer hidden until it really moves","pr":1613,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":305,"Windows launcher syntax":21,"macOS simulator build + launch":413,"macOS tests against bundled FFmpeg and ASS":121}},
 {"id":46204708603,"at":"2026-11-29T00:05:32Z","sha":"5f897c2ff","title":"ci: regenerate the serde_json certificate after merging main","pr":1586,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":221,"Windows launcher syntax":26,"Linux simulator build + launch":393,"macOS simulator build + launch":161}},
-{"id":46162259132,"at":"2026-11-29T00:31:39Z","sha":"1ce14a8b0","title":"fix merge conflicts, new strings","pr":1521,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"Linux simulator build + launch":372,"Windows launcher syntax":20,"macOS tests against bundled FFmpeg and ASS":222,"macOS simulator build + launch":279},"wall":31446}
+{"id":46162259132,"at":"2026-11-29T00:31:39Z","sha":"1ce14a8b0","title":"fix merge conflicts, new strings","pr":1521,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"Linux simulator build + launch":372,"Windows launcher syntax":20,"macOS tests against bundled FFmpeg and ASS":222,"macOS simulator build + launch":279},"wall":31446},
+{"id":46211532821,"at":"2026-11-29T01:30:57Z","sha":"6327d3a9c","title":"route: price the side reader's duplicate read off the measured link","pr":1615,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":201,"Windows launcher syntax":19,"macOS simulator build + launch":359,"Linux simulator build + launch":377}}
 ],
 "nightly":[
 {"id":35412511191,"at":"2026-09-19T01:23:39Z","sha":"6d0599e36","title":"ci: nightly runs as a dry run on the pull requests that change it","pr":140,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"plan today's nightly":10},"failed":["ARM build + gates / build + verify"]},
