@@ -1,4 +1,4 @@
-{"updated":"2026-11-29T16:16:40Z",
+{"updated":"2026-11-29T19:10:41Z",
 "ci":[
 {"id":33409582583,"at":"2026-08-31T15:38:13Z","sha":"69f1f4309","title":"Harden privacy-aware product telemetry","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33444202890,"at":"2026-08-31T22:01:11Z","sha":"67b615153","title":"Add privacy-safe telemetry context","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
@@ -6241,7 +6241,8 @@
 {"id":46162259132,"at":"2026-11-29T00:31:39Z","sha":"1ce14a8b0","title":"fix merge conflicts, new strings","pr":1521,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"Linux simulator build + launch":372,"Windows launcher syntax":20,"macOS tests against bundled FFmpeg and ASS":222,"macOS simulator build + launch":279},"wall":31446},
 {"id":46211532821,"at":"2026-11-29T01:30:57Z","sha":"6327d3a9c","title":"route: price the side reader's duplicate read off the measured link","pr":1615,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":201,"Windows launcher syntax":19,"macOS simulator build + launch":359,"Linux simulator build + launch":377}},
 {"id":46281486518,"at":"2026-11-29T16:00:49Z","sha":"c58ae6ccc","title":"Distinguish end credits from subtitles in Albanian","pr":1521,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"Windows launcher syntax":16,"macOS tests against bundled FFmpeg and ASS":194,"macOS simulator build + launch":329,"Linux simulator build + launch":315},"wall":389},
-{"id":46282268668,"at":"2026-11-29T16:08:00Z","sha":"aded9cf25","title":"Add Albanian Language to the project","pr":1521,"conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":415,"macOS tests against bundled FFmpeg and ASS":190,"macOS simulator build + launch":505,"Windows launcher syntax":18}}
+{"id":46282268668,"at":"2026-11-29T16:08:00Z","sha":"aded9cf25","title":"Add Albanian Language to the project","pr":1521,"conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":415,"macOS tests against bundled FFmpeg and ASS":190,"macOS simulator build + launch":505,"Windows launcher syntax":18}},
+{"id":46298750948,"at":"2026-11-29T19:04:02Z","sha":"be1cede5a","title":"Document the default poster quota","pr":1616,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":217,"Linux simulator build + launch":388,"macOS simulator build + launch":153,"Windows launcher syntax":20}}
 ],
 "nightly":[
 {"id":35412511191,"at":"2026-09-19T01:23:39Z","sha":"6d0599e36","title":"ci: nightly runs as a dry run on the pull requests that change it","pr":140,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"plan today's nightly":10},"failed":["ARM build + gates / build + verify"]},
