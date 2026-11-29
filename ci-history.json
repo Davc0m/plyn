@@ -1,4 +1,4 @@
-{"updated":"2026-11-29T19:30:02Z",
+{"updated":"2026-11-29T23:06:37Z",
 "ci":[
 {"id":33409582583,"at":"2026-08-31T15:38:13Z","sha":"69f1f4309","title":"Harden privacy-aware product telemetry","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33444202890,"at":"2026-08-31T22:01:11Z","sha":"67b615153","title":"Add privacy-safe telemetry context","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
@@ -6245,7 +6245,8 @@
 {"id":46281486518,"at":"2026-11-29T16:00:49Z","sha":"c58ae6ccc","title":"Distinguish end credits from subtitles in Albanian","pr":1521,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"Windows launcher syntax":16,"macOS tests against bundled FFmpeg and ASS":194,"macOS simulator build + launch":329,"Linux simulator build + launch":315},"wall":389},
 {"id":46282268668,"at":"2026-11-29T16:08:00Z","sha":"aded9cf25","title":"Add Albanian Language to the project","pr":1521,"conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":415,"macOS tests against bundled FFmpeg and ASS":190,"macOS simulator build + launch":505,"Windows launcher syntax":18}},
 {"id":46298750948,"at":"2026-11-29T19:04:02Z","sha":"be1cede5a","title":"Document the default poster quota","pr":1616,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":217,"Linux simulator build + launch":388,"macOS simulator build + launch":153,"Windows launcher syntax":20}},
-{"id":46300532905,"at":"2026-11-29T19:22:27Z","sha":"9c50d5455","title":"Nightly: limit poster uploads while Home scrolls","pr":1616,"conclusion":"success","attempt":1,"jobs":{"Windows launcher syntax":21,"Linux simulator build + launch":395,"macOS simulator build + launch":331,"macOS tests against bundled FFmpeg and ASS":128}}
+{"id":46300532905,"at":"2026-11-29T19:22:27Z","sha":"9c50d5455","title":"Nightly: limit poster uploads while Home scrolls","pr":1616,"conclusion":"success","attempt":1,"jobs":{"Windows launcher syntax":21,"Linux simulator build + launch":395,"macOS simulator build + launch":331,"macOS tests against bundled FFmpeg and ASS":128}},
+{"id":46082477086,"at":"2026-11-29T23:01:31Z","sha":"ad31a5e6d","title":"Live TV: a tune whose stream build panics is still stopped","pr":1606,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"macOS simulator build + launch":248,"Linux simulator build + launch":289,"Windows launcher syntax":21,"macOS tests against bundled FFmpeg and ASS":226},"wall":171618}
 ],
 "nightly":[
 {"id":35412511191,"at":"2026-09-19T01:23:39Z","sha":"6d0599e36","title":"ci: nightly runs as a dry run on the pull requests that change it","pr":140,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"plan today's nightly":10},"failed":["ARM build + gates / build + verify"]},
