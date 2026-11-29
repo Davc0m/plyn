@@ -309,21 +309,21 @@
    "test": "plxnative_modules::app::bridge::home_retention_tests::home_worker_results_cross_the_addressed_dispatcher_ingest_once"
   }
  ],
- "generated": "2026-11-29T19:11:48Z",
+ "generated": "2026-11-29T19:29:25Z",
  "metrics": [
   {
-   "change30_pct": 46.6,
-   "change7_pct": 27.7,
-   "d30": 212.5,
-   "delta30": 99.0,
-   "delta7": 67.5,
+   "change30_pct": 46.9,
+   "change7_pct": 28.3,
+   "d30": 213,
+   "delta30": 100,
+   "delta7": 69.0,
    "group": "ci",
    "id": "sim|macOS simulator build + launch",
    "kind": "job",
    "label": "Simulator CI: macOS simulator build + launch",
-   "n_now": 52,
+   "n_now": 53,
    "n_prev": 66,
-   "now": 311.5,
+   "now": 313,
    "prev7": 244.0,
    "shown": true,
    "state": "worse",
@@ -333,10 +333,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 13.1,
+   "change30_pct": 12.9,
    "change7_pct": 3.1,
-   "d30": 378.5,
-   "delta30": 49.5,
+   "d30": 379.0,
+   "delta30": 49.0,
    "delta7": 13.0,
    "group": "ci",
    "id": "pr_wait",
@@ -354,18 +354,18 @@
    "unit": "s"
   },
   {
-   "change30_pct": 14.0,
-   "change7_pct": 3.7,
-   "d30": 372.0,
-   "delta30": 52.0,
-   "delta7": 15,
+   "change30_pct": 13.1,
+   "change7_pct": 3.4,
+   "d30": 374,
+   "delta30": 49.0,
+   "delta7": 14.0,
    "group": "ci",
    "id": "push_wait",
    "kind": "wait",
    "label": "Wait after merge",
-   "n_now": 55,
+   "n_now": 56,
    "n_prev": 77,
-   "now": 424,
+   "now": 423.0,
    "prev7": 409,
    "shown": true,
    "state": "flat",
@@ -513,10 +513,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 15.6,
+   "change30_pct": 15.4,
    "change7_pct": 6.0,
-   "d30": 2382.0,
-   "delta30": 370.5,
+   "d30": 2386,
+   "delta30": 366.5,
    "delta7": 156.5,
    "group": "ci",
    "id": "minutes",
@@ -555,10 +555,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 26.7,
+   "change30_pct": 26.5,
    "change7_pct": 3.9,
-   "d30": 327.5,
-   "delta30": 87.5,
+   "d30": 328,
+   "delta30": 87,
    "delta7": 15.5,
    "group": "ci",
    "id": "ci|armv7 cross-build and artifact assertions",
@@ -576,10 +576,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 5.1,
+   "change30_pct": 4.7,
    "change7_pct": 13.4,
-   "d30": 363.5,
-   "delta30": 18.5,
+   "d30": 365,
+   "delta30": 17,
    "delta7": 45.0,
    "group": "ci",
    "id": "ci|host unit tests (default features)",
@@ -597,18 +597,18 @@
    "unit": "s"
   },
   {
-   "change30_pct": 35.0,
-   "change7_pct": 3.9,
-   "d30": 267.5,
-   "delta30": 93.5,
-   "delta7": 13.5,
+   "change30_pct": 35.1,
+   "change7_pct": 4.2,
+   "d30": 268,
+   "delta30": 94,
+   "delta7": 14.5,
    "group": "ci",
    "id": "sim|Linux simulator build + launch",
    "kind": "job",
    "label": "Simulator CI: Linux simulator build + launch",
-   "n_now": 52,
+   "n_now": 53,
    "n_prev": 66,
-   "now": 361.0,
+   "now": 362,
    "prev7": 347.5,
    "shown": true,
    "state": "flat",
@@ -639,10 +639,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 19.3,
+   "change30_pct": 19.6,
    "change7_pct": 10.2,
-   "d30": 230.5,
-   "delta30": 44.5,
+   "d30": 230,
+   "delta30": 45,
    "delta7": 25.5,
    "group": "ci",
    "id": "ci|host python/shell/C gates",
@@ -662,8 +662,8 @@
   {
    "change30_pct": -12.4,
    "change7_pct": 17.2,
-   "d30": 307.0,
-   "delta30": -38.0,
+   "d30": 307,
+   "delta30": -38,
    "delta7": 39.5,
    "group": "ci",
    "id": "ci|host harness tests",
@@ -681,10 +681,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": -17.8,
+   "change30_pct": -17.9,
    "change7_pct": 8.9,
-   "d30": 312.5,
-   "delta30": -55.5,
+   "d30": 313,
+   "delta30": -56,
    "delta7": 21.0,
    "group": "ci",
    "id": "ci|host unit tests (hostsim)",
@@ -704,8 +704,8 @@
   {
    "change30_pct": 44.6,
    "change7_pct": -4.1,
-   "d30": 168.0,
-   "delta30": 75.0,
+   "d30": 168,
+   "delta30": 75,
    "delta7": -10.5,
    "group": "ci",
    "id": "ci|host lint + type-checks",
@@ -723,18 +723,18 @@
    "unit": "s"
   },
   {
-   "change30_pct": 25.3,
-   "change7_pct": 5.3,
-   "d30": 184.0,
-   "delta30": 46.5,
-   "delta7": 11.5,
+   "change30_pct": 27.1,
+   "change7_pct": 5.0,
+   "d30": 181,
+   "delta30": 49,
+   "delta7": 11.0,
    "group": "ci",
    "id": "sim|macOS tests against bundled FFmpeg and ASS",
    "kind": "job",
    "label": "Simulator CI: macOS tests against bundled FFmpeg and ASS",
-   "n_now": 52,
+   "n_now": 53,
    "n_prev": 66,
-   "now": 230.5,
+   "now": 230,
    "prev7": 219.0,
    "shown": true,
    "state": "flat",
@@ -832,16 +832,16 @@
   {
    "change30_pct": 11.1,
    "change7_pct": 0.0,
-   "d30": 18.0,
-   "delta30": 2.0,
+   "d30": 18,
+   "delta30": 2,
    "delta7": 0.0,
    "group": "ci",
    "id": "sim|Windows launcher syntax",
    "kind": "job",
    "label": "Simulator CI: Windows launcher syntax",
-   "n_now": 52,
+   "n_now": 53,
    "n_prev": 66,
-   "now": 20.0,
+   "now": 20,
    "prev7": 20.0,
    "shown": false,
    "state": "flat",
@@ -853,8 +853,8 @@
   {
    "change30_pct": 0.0,
    "change7_pct": 0.0,
-   "d30": 5.0,
-   "delta30": 0.0,
+   "d30": 5,
+   "delta30": 0,
    "delta7": 0.0,
    "group": "ci",
    "id": "ci|which gates apply",
@@ -874,8 +874,8 @@
   {
    "change30_pct": 0.0,
    "change7_pct": 0.0,
-   "d30": 3.0,
-   "delta30": 0.0,
+   "d30": 3,
+   "delta30": 0,
    "delta7": 0.0,
    "group": "ci",
    "id": "ci|cross-build (armv7) + artifact assertions",
@@ -895,8 +895,8 @@
   {
    "change30_pct": 0.0,
    "change7_pct": 0.0,
-   "d30": 3.0,
-   "delta30": 0.0,
+   "d30": 3,
+   "delta30": 0,
    "delta7": 0.0,
    "group": "ci",
    "id": "ci|host checks (NOT a device gate)",
@@ -937,13 +937,8 @@
  ],
  "regressions": [
   {
-   "change_pct": 27.7,
+   "change_pct": 28.3,
    "commits": [
-    {
-     "pr": 1593,
-     "sha": "14785c8fb",
-     "title": "Player Tracks and More menus on plx_ui::menu"
-    },
     {
      "pr": 1595,
      "sha": "4918597a7",
@@ -988,6 +983,11 @@
      "pr": 1521,
      "sha": "aded9cf25",
      "title": "Add Albanian Language to the project"
+    },
+    {
+     "pr": 1616,
+     "sha": "9c50d5455",
+     "title": "Nightly: limit poster uploads while Home scrolls"
     }
    ],
    "from": 244.0,
@@ -995,7 +995,7 @@
    "label": "Simulator CI: macOS simulator build + launch",
    "since": "2026-11-28",
    "threshold_pct": 20.0,
-   "to": 311.5
+   "to": 313
   }
  ],
  "schema": 2,
@@ -1022,7 +1022,7 @@
    "group": "ci",
    "id": "sim|Linux simulator build + launch",
    "label": "Simulator CI: Linux simulator build + launch",
-   "now": 361.0
+   "now": 362
   },
   {
    "group": "ci",
