@@ -309,21 +309,21 @@
    "test": "plxnative_modules::app::bridge::home_retention_tests::home_worker_results_cross_the_addressed_dispatcher_ingest_once"
   }
  ],
- "generated": "2026-11-29T23:18:52Z",
+ "generated": "2026-11-29T23:24:48Z",
  "metrics": [
   {
-   "change30_pct": 46.2,
-   "change7_pct": 26.1,
+   "change30_pct": 45.5,
+   "change7_pct": 25.5,
    "d30": 213,
-   "delta30": 98.5,
-   "delta7": 64.5,
+   "delta30": 97,
+   "delta7": 63,
    "group": "ci",
    "id": "sim|macOS simulator build + launch",
    "kind": "job",
    "label": "Simulator CI: macOS simulator build + launch",
-   "n_now": 54,
+   "n_now": 55,
    "n_prev": 65,
-   "now": 311.5,
+   "now": 310,
    "prev7": 247,
    "shown": true,
    "state": "worse",
@@ -335,7 +335,7 @@
   {
    "change30_pct": 13.2,
    "change7_pct": 3.4,
-   "d30": 379.0,
+   "d30": 379,
    "delta30": 50.0,
    "delta7": 14.0,
    "group": "ci",
@@ -343,9 +343,9 @@
    "kind": "wait",
    "label": "PR CI wait",
    "n_now": 154,
-   "n_prev": 197,
+   "n_prev": 196,
    "now": 429.0,
-   "prev7": 415,
+   "prev7": 415.0,
    "shown": true,
    "state": "flat",
    "state30": "flat",
@@ -363,9 +363,9 @@
    "id": "push_wait",
    "kind": "wait",
    "label": "Wait after merge",
-   "n_now": 57,
+   "n_now": 58,
    "n_prev": 76,
-   "now": 424,
+   "now": 424.0,
    "prev7": 409.0,
    "shown": true,
    "state": "flat",
@@ -597,18 +597,18 @@
    "unit": "s"
   },
   {
-   "change30_pct": 35.6,
-   "change7_pct": 4.2,
+   "change30_pct": 35.1,
+   "change7_pct": 3.7,
    "d30": 268,
-   "delta30": 95.5,
-   "delta7": 14.5,
+   "delta30": 94,
+   "delta7": 13,
    "group": "ci",
    "id": "sim|Linux simulator build + launch",
    "kind": "job",
    "label": "Simulator CI: Linux simulator build + launch",
-   "n_now": 54,
+   "n_now": 55,
    "n_prev": 65,
-   "now": 363.5,
+   "now": 362,
    "prev7": 349,
    "shown": true,
    "state": "flat",
@@ -723,18 +723,18 @@
    "unit": "s"
   },
   {
-   "change30_pct": 26.8,
-   "change7_pct": 3.8,
+   "change30_pct": 27.1,
+   "change7_pct": 4.1,
    "d30": 181,
-   "delta30": 48.5,
-   "delta7": 8.5,
+   "delta30": 49,
+   "delta7": 9,
    "group": "ci",
    "id": "sim|macOS tests against bundled FFmpeg and ASS",
    "kind": "job",
    "label": "Simulator CI: macOS tests against bundled FFmpeg and ASS",
-   "n_now": 54,
+   "n_now": 55,
    "n_prev": 65,
-   "now": 229.5,
+   "now": 230,
    "prev7": 221,
    "shown": true,
    "state": "flat",
@@ -833,15 +833,15 @@
    "change30_pct": 11.1,
    "change7_pct": 0.0,
    "d30": 18,
-   "delta30": 2.0,
-   "delta7": 0.0,
+   "delta30": 2,
+   "delta7": 0,
    "group": "ci",
    "id": "sim|Windows launcher syntax",
    "kind": "job",
    "label": "Simulator CI: Windows launcher syntax",
-   "n_now": 54,
+   "n_now": 55,
    "n_prev": 65,
-   "now": 20.0,
+   "now": 20,
    "prev7": 20,
    "shown": false,
    "state": "flat",
@@ -937,7 +937,7 @@
  ],
  "regressions": [
   {
-   "change_pct": 26.1,
+   "change_pct": 25.5,
    "commits": [
     {
      "pr": 1538,
@@ -958,6 +958,11 @@
      "pr": 1605,
      "sha": "505dd5aaa",
      "title": "Bound Live TV HLS replay history"
+    },
+    {
+     "pr": 1606,
+     "sha": "f59502057",
+     "title": "Release Live TV tuners after a post-tune panic"
     }
    ],
    "from": 247,
@@ -965,7 +970,7 @@
    "label": "Simulator CI: macOS simulator build + launch",
    "since": "2026-11-29",
    "threshold_pct": 20.0,
-   "to": 311.5
+   "to": 310
   }
  ],
  "schema": 2,
@@ -992,7 +997,7 @@
    "group": "ci",
    "id": "sim|Linux simulator build + launch",
    "label": "Simulator CI: Linux simulator build + launch",
-   "now": 363.5
+   "now": 362
   },
   {
    "group": "ci",
