@@ -309,21 +309,21 @@
    "test": "plxnative_modules::app::bridge::home_retention_tests::home_worker_results_cross_the_addressed_dispatcher_ingest_once"
   }
  ],
- "generated": "2026-11-30T00:48:27Z",
+ "generated": "2026-11-30T01:12:29Z",
  "metrics": [
   {
-   "change30_pct": 45.8,
-   "change7_pct": 26.6,
-   "d30": 212,
-   "delta30": 97,
-   "delta7": 65.0,
+   "change30_pct": 45.2,
+   "change7_pct": 26.4,
+   "d30": 212.5,
+   "delta30": 96.0,
+   "delta7": 64.5,
    "group": "ci",
    "id": "sim|macOS simulator build + launch",
    "kind": "job",
    "label": "Simulator CI: macOS simulator build + launch",
-   "n_now": 55,
+   "n_now": 56,
    "n_prev": 64,
-   "now": 309,
+   "now": 308.5,
    "prev7": 244.0,
    "shown": true,
    "state": "worse",
@@ -333,10 +333,10 @@
    "unit": "s"
   },
   {
-   "change30_pct": 13.2,
+   "change30_pct": 12.7,
    "change7_pct": 3.2,
-   "d30": 379.0,
-   "delta30": 50.0,
+   "d30": 380.5,
+   "delta30": 48.5,
    "delta7": 13.5,
    "group": "ci",
    "id": "pr_wait",
@@ -354,18 +354,18 @@
    "unit": "s"
   },
   {
-   "change30_pct": 12.9,
+   "change30_pct": 13.1,
    "change7_pct": 3.4,
-   "d30": 375.5,
-   "delta30": 48.5,
-   "delta7": 14.0,
+   "d30": 375,
+   "delta30": 49,
+   "delta7": 14,
    "group": "ci",
    "id": "push_wait",
    "kind": "wait",
    "label": "Wait after merge",
-   "n_now": 58,
+   "n_now": 59,
    "n_prev": 75,
-   "now": 424.0,
+   "now": 424,
    "prev7": 410,
    "shown": true,
    "state": "flat",
@@ -597,18 +597,18 @@
    "unit": "s"
   },
   {
-   "change30_pct": 35.1,
-   "change7_pct": 2.8,
-   "d30": 268,
-   "delta30": 94,
-   "delta7": 10.0,
+   "change30_pct": 35.4,
+   "change7_pct": 3.3,
+   "d30": 268.5,
+   "delta30": 95.0,
+   "delta7": 11.5,
    "group": "ci",
    "id": "sim|Linux simulator build + launch",
    "kind": "job",
    "label": "Simulator CI: Linux simulator build + launch",
-   "n_now": 55,
+   "n_now": 56,
    "n_prev": 64,
-   "now": 362,
+   "now": 363.5,
    "prev7": 352.0,
    "shown": true,
    "state": "flat",
@@ -723,18 +723,18 @@
    "unit": "s"
   },
   {
-   "change30_pct": 22.5,
+   "change30_pct": 21.8,
    "change7_pct": 3.2,
-   "d30": 187,
-   "delta30": 42,
+   "d30": 188.0,
+   "delta30": 41.0,
    "delta7": 7.0,
    "group": "ci",
    "id": "sim|macOS tests against bundled FFmpeg and ASS",
    "kind": "job",
    "label": "Simulator CI: macOS tests against bundled FFmpeg and ASS",
-   "n_now": 55,
+   "n_now": 56,
    "n_prev": 64,
-   "now": 229,
+   "now": 229.0,
    "prev7": 222.0,
    "shown": true,
    "state": "flat",
@@ -832,16 +832,16 @@
   {
    "change30_pct": 11.1,
    "change7_pct": 0.0,
-   "d30": 18,
-   "delta30": 2,
+   "d30": 18.0,
+   "delta30": 2.0,
    "delta7": 0.0,
    "group": "ci",
    "id": "sim|Windows launcher syntax",
    "kind": "job",
    "label": "Simulator CI: Windows launcher syntax",
-   "n_now": 55,
+   "n_now": 56,
    "n_prev": 64,
-   "now": 20,
+   "now": 20.0,
    "prev7": 20.0,
    "shown": false,
    "state": "flat",
@@ -937,13 +937,8 @@
  ],
  "regressions": [
   {
-   "change_pct": 26.6,
+   "change_pct": 26.4,
    "commits": [
-    {
-     "pr": 1538,
-     "sha": "f3088630e",
-     "title": "player: focus Skip on marker offer so auto-skip countdown isn't cancelled"
-    },
     {
      "pr": 1521,
      "sha": "aded9cf25",
@@ -968,14 +963,19 @@
      "pr": 1617,
      "sha": "55d93cc5a",
      "title": "Playback: log PMS refusal reasons on Force Direct Play /decision"
+    },
+    {
+     "pr": 1586,
+     "sha": "986d449d3",
+     "title": "Open Watch Party: the session, sans-IO, against all 145 party.json traces"
     }
    ],
    "from": 244.0,
    "id": "sim|macOS simulator build + launch",
    "label": "Simulator CI: macOS simulator build + launch",
-   "since": "2026-11-29",
+   "since": "2026-11-30",
    "threshold_pct": 20.0,
-   "to": 309
+   "to": 308.5
   }
  ],
  "schema": 2,
@@ -1002,7 +1002,7 @@
    "group": "ci",
    "id": "sim|Linux simulator build + launch",
    "label": "Simulator CI: Linux simulator build + launch",
-   "now": 362
+   "now": 363.5
   },
   {
    "group": "ci",
