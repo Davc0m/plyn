@@ -1,4 +1,4 @@
-{"updated":"2026-11-30T22:45:58Z",
+{"updated":"2026-11-30T23:10:08Z",
 "ci":[
 {"id":33500750120,"at":"2026-09-01T11:06:08Z","sha":"446f64c7d","title":"fix(abr): make adaptive transitions transactional","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33605276112,"at":"2026-09-02T07:46:40Z","sha":"69489be71","title":"perf(detail): stop dithering the page wash while the scroll spring moves","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
@@ -6266,7 +6266,8 @@
 {"id":46332746431,"at":"2026-11-30T01:05:23Z","sha":"986d449d3","title":"Open Watch Party: the session, sans-IO, against all 145 party.json traces","pr":1586,"conclusion":"success","attempt":1,"jobs":{"macOS simulator build + launch":261,"Linux simulator build + launch":391,"Windows launcher syntax":23,"macOS tests against bundled FFmpeg and ASS":225}},
 {"id":46469727681,"at":"2026-11-30T20:05:59Z","sha":"deabd81cd","title":"Dependencies: sentry-native -> 0.17.7","pr":1621,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"Linux simulator build + launch":373,"macOS simulator build + launch":539,"macOS tests against bundled FFmpeg and ASS":222,"Windows launcher syntax":23},"wall":11254},
 {"id":46503961021,"at":"2026-11-30T20:14:31Z","sha":"fc2b55f9c","title":"Dependencies: sentry-native -> 0.17.7","pr":1621,"conclusion":"failure","attempt":1,"jobs":{"Linux simulator build + launch":515,"macOS tests against bundled FFmpeg and ASS":411,"Windows launcher syntax":26}},
-{"id":46527822235,"at":"2026-11-30T22:30:44Z","sha":"bf94406a2","title":"Bind Magic Remote CH+/CH- (480/481), stop D-pad zapping, and toggle live pause on OK","pr":1622,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":274,"Windows launcher syntax":21,"Linux simulator build + launch":392}}
+{"id":46527822235,"at":"2026-11-30T22:30:44Z","sha":"bf94406a2","title":"Bind Magic Remote CH+/CH- (480/481), stop D-pad zapping, and toggle live pause on OK","pr":1622,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":274,"Windows launcher syntax":21,"Linux simulator build + launch":392}},
+{"id":46532999720,"at":"2026-11-30T23:03:10Z","sha":"ac430b427","title":"Merge origin/main into feat/media-deletion","pr":1407,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"Windows launcher syntax":20,"Linux simulator build + launch":398,"macOS tests against bundled FFmpeg and ASS":284},"failed":["macOS simulator build + launch"]}
 ],
 "nightly":[
 {"id":35412511191,"at":"2026-09-19T01:23:39Z","sha":"6d0599e36","title":"ci: nightly runs as a dry run on the pull requests that change it","pr":140,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"plan today's nightly":10},"failed":["ARM build + gates / build + verify"]},
