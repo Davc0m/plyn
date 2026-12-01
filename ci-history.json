@@ -1,4 +1,4 @@
-{"updated":"2026-12-01T23:31:58Z",
+{"updated":"2026-12-01T23:37:31Z",
 "ci":[
 {"id":33605276112,"at":"2026-09-02T07:46:40Z","sha":"69489be71","title":"perf(detail): stop dithering the page wash while the scroll spring moves","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33606481889,"at":"2026-09-02T08:00:59Z","sha":"051750184","title":"fix(player): drop the deprecated fetch_update so CI compiles on a current nightly","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
@@ -6307,7 +6307,8 @@
 {"id":46756107695,"at":"2026-12-01T22:06:04Z","sha":"405170937","title":"Deps: Bump xxhash-rust in /rust-modules in the rust-minor-patch group","pr":1628,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"Windows launcher syntax":22,"Linux simulator build + launch":421}},
 {"id":46760416960,"at":"2026-12-01T22:30:20Z","sha":"5c8ccce18","title":"Merge remote-tracking branch 'origin/main' into recent_channels","pr":1622,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":286,"macOS simulator build + launch":178,"Windows launcher syntax":19,"Linux simulator build + launch":462}},
 {"id":46761801543,"at":"2026-12-01T22:38:09Z","sha":"81591d1d5","title":"Live TV: Recent channels on Home via Favorite libraries & Library order, and Magic Remote CH+/CH-/OK","pr":1622,"conclusion":"failure","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":271,"Windows launcher syntax":25,"Linux simulator build + launch":387}},
-{"id":46744218732,"at":"2026-12-01T23:12:18Z","sha":"ecf69a3d4","title":"A C1 keeps Dolby Vision after a seek or resume","pr":1569,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"macOS simulator build + launch":334,"macOS tests against bundled FFmpeg and ASS":130,"Linux simulator build + launch":423,"Windows launcher syntax":20},"wall":8499}
+{"id":46744218732,"at":"2026-12-01T23:12:18Z","sha":"ecf69a3d4","title":"A C1 keeps Dolby Vision after a seek or resume","pr":1569,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"macOS simulator build + launch":334,"macOS tests against bundled FFmpeg and ASS":130,"Linux simulator build + launch":423,"Windows launcher syntax":20},"wall":8499},
+{"id":46769308953,"at":"2026-12-01T23:23:34Z","sha":"b8930bbb7","title":"A C1 keeps Dolby Vision after a seek or resume","pr":1569,"conclusion":"success","attempt":1,"jobs":{"macOS simulator build + launch":221,"Linux simulator build + launch":422,"Windows launcher syntax":19,"macOS tests against bundled FFmpeg and ASS":298}}
 ],
 "nightly":[
 {"id":35412511191,"at":"2026-09-19T01:23:39Z","sha":"6d0599e36","title":"ci: nightly runs as a dry run on the pull requests that change it","pr":140,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"plan today's nightly":10},"failed":["ARM build + gates / build + verify"]},
