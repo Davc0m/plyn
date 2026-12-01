@@ -1,4 +1,4 @@
-{"updated":"2026-12-01T21:12:37Z",
+{"updated":"2026-12-01T21:16:35Z",
 "ci":[
 {"id":33605276112,"at":"2026-09-02T07:46:40Z","sha":"69489be71","title":"perf(detail): stop dithering the page wash while the scroll spring moves","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33606481889,"at":"2026-09-02T08:00:59Z","sha":"051750184","title":"fix(player): drop the deprecated fetch_update so CI compiles on a current nightly","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
@@ -6298,7 +6298,8 @@
 {"id":46673106251,"at":"2026-12-01T15:11:48Z","sha":"02bbd6045","title":"Give the GL boundary an inert host-test half: no driver without a context","pr":1625,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"macOS simulator build + launch":345,"Windows launcher syntax":20,"Linux simulator build + launch":518,"macOS tests against bundled FFmpeg and ASS":220},"wall":1294},
 {"id":46698007097,"at":"2026-12-01T17:00:27Z","sha":"3cf0b9830","title":"Give the GL boundary an inert host-test half: no driver without a context","pr":1625,"conclusion":"failure","attempt":1,"jobs":{"Linux simulator build + launch":554,"Windows launcher syntax":22}},
 {"id":46701553688,"at":"2026-12-01T17:18:17Z","sha":"e57794366","title":"Name the delete confirmation's answers with the shared a11y projection","pr":1627,"conclusion":"success","attempt":1,"jobs":{"Windows launcher syntax":21,"macOS tests against bundled FFmpeg and ASS":137,"Linux simulator build + launch":415,"macOS simulator build + launch":191}},
-{"id":46742332386,"at":"2026-12-01T20:51:10Z","sha":"be17dd26b","title":"Player: a seek deep in a film no longer shows Buffering while the clock starts","pr":1589,"conclusion":"failure","attempt":1,"jobs":{"Linux simulator build + launch":431,"Windows launcher syntax":24,"macOS tests against bundled FFmpeg and ASS":231}}
+{"id":46742332386,"at":"2026-12-01T20:51:10Z","sha":"be17dd26b","title":"Player: a seek deep in a film no longer shows Buffering while the clock starts","pr":1589,"conclusion":"failure","attempt":1,"jobs":{"Linux simulator build + launch":431,"Windows launcher syntax":24,"macOS tests against bundled FFmpeg and ASS":231}},
+{"id":46744218732,"at":"2026-12-01T21:01:20Z","sha":"ecf69a3d4","title":"A C1 keeps Dolby Vision after a seek or resume","pr":1569,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":130,"Linux simulator build + launch":423,"Windows launcher syntax":20}}
 ],
 "nightly":[
 {"id":35412511191,"at":"2026-09-19T01:23:39Z","sha":"6d0599e36","title":"ci: nightly runs as a dry run on the pull requests that change it","pr":140,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"plan today's nightly":10},"failed":["ARM build + gates / build + verify"]},
