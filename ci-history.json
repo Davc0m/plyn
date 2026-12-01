@@ -1,4 +1,4 @@
-{"updated":"2026-12-01T17:08:17Z",
+{"updated":"2026-12-01T17:15:38Z",
 "ci":[
 {"id":33605276112,"at":"2026-09-02T07:46:40Z","sha":"69489be71","title":"perf(detail): stop dithering the page wash while the scroll spring moves","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
 {"id":33606481889,"at":"2026-09-02T08:00:59Z","sha":"051750184","title":"fix(player): drop the deprecated fetch_update so CI compiles on a current nightly","pr":null,"conclusion":"failure","attempt":1,"jobs":{},"failed":["cross-build (armv7) + artifact assertions","host checks (NOT a device gate)"]},
@@ -6292,7 +6292,8 @@
 {"id":46626895831,"at":"2026-12-01T10:28:19Z","sha":"d29dab6a2","title":"Add confirmed media deletion for owned Plex servers","pr":1407,"conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":416,"macOS simulator build + launch":398,"macOS tests against bundled FFmpeg and ASS":305,"Windows launcher syntax":21}},
 {"id":46669707391,"at":"2026-12-01T14:38:27Z","sha":"7a081314b","title":"Give the GL boundary an inert host-test half: no driver without a context","pr":1625,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"Windows launcher syntax":22,"macOS tests against bundled FFmpeg and ASS":199,"Linux simulator build + launch":445,"macOS simulator build + launch":338}},
 {"id":46675729484,"at":"2026-12-01T15:09:33Z","sha":"2735283de","title":"Name the delete confirmation's answers with the shared a11y projection","pr":1627,"event":"pull_request","conclusion":"success","attempt":1,"jobs":{"Linux simulator build + launch":512,"macOS tests against bundled FFmpeg and ASS":328,"Windows launcher syntax":20,"macOS simulator build + launch":327}},
-{"id":46673106251,"at":"2026-12-01T15:11:48Z","sha":"02bbd6045","title":"Give the GL boundary an inert host-test half: no driver without a context","pr":1625,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"macOS simulator build + launch":345,"Windows launcher syntax":20,"Linux simulator build + launch":518,"macOS tests against bundled FFmpeg and ASS":220},"wall":1294}
+{"id":46673106251,"at":"2026-12-01T15:11:48Z","sha":"02bbd6045","title":"Give the GL boundary an inert host-test half: no driver without a context","pr":1625,"event":"pull_request","conclusion":"success","attempt":2,"jobs":{"macOS simulator build + launch":345,"Windows launcher syntax":20,"Linux simulator build + launch":518,"macOS tests against bundled FFmpeg and ASS":220},"wall":1294},
+{"id":46698007097,"at":"2026-12-01T17:00:27Z","sha":"3cf0b9830","title":"Give the GL boundary an inert host-test half: no driver without a context","pr":1625,"conclusion":"failure","attempt":1,"jobs":{"Linux simulator build + launch":554,"Windows launcher syntax":22}}
 ],
 "nightly":[
 {"id":35412511191,"at":"2026-09-19T01:23:39Z","sha":"6d0599e36","title":"ci: nightly runs as a dry run on the pull requests that change it","pr":140,"event":"pull_request","conclusion":"failure","attempt":1,"jobs":{"plan today's nightly":10},"failed":["ARM build + gates / build + verify"]},
