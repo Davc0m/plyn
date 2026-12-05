@@ -1,0 +1,21 @@
+name: PR build (debug ipk)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/build-package.yml
+    with:
+      ref: pr1619
+      flavor: debug
+      telemetry: development
+      artifact: pr1619-debug-ipk
+      homebrew-manifest: false
+      source-asset: false
+      caches: true
+      fwcompat: true
+      upload-debug-files: false
+      sentry-release: false
+    secrets:
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
