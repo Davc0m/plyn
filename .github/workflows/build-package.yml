@@ -113,7 +113,7 @@ on:
         default: false
     secrets:
       SENTRY_AUTH_TOKEN:
-        required: true
+        required: false
     outputs:
       ipk:
         description: Path to the built .ipk inside the runner's workspace (pkg/*.ipk).
