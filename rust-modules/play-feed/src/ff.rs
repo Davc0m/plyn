@@ -7304,7 +7304,10 @@ pub(crate) fn demux_with_receiver(
                 } else {
                     (0, String::new())
                 };
-                let mismatch_a = audio_declaration_mismatch(declared_a, actual_a);
+                // Receiver passthrough declares the HBR carrier (AC3 PLUS) or PCM on purpose
+                // while the container still carries DTS; that is not a stale declaration.
+                let mismatch_a = receiver == Mode::Standard
+                    && audio_declaration_mismatch(declared_a, actual_a);
                 if mismatch_v || mismatch_a {
                     // The conditional probe's answer: what the file REALLY is, in the Load's own
                     // code space, for every axis that lied. The pump's one-shot retry reloads with
