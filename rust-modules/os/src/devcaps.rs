@@ -400,16 +400,8 @@ pub const EXCLUSIONS: &[Exclusion] = &[
                    Supported' (stereo 44.1/48 kHz and 5.1, with the three header packets fed in-band); \
                    libpf's payload has no key for Vorbis headers.",
     },
-    // LG C1, webOS 6.5.3-47, #1166: read from the firmware image; the hang was not observed on a C1.
-    Exclusion {
-        codename: "kisscurl-koli",
-        limit: Limit::DvFirstPictureIdr,
-        evidence: "libgstdvsplitter.so of the 6.5.3-47 image (sha256 239b3e042cc94c87...) is the same scan as \
-                   5.5.0-19's: gst_dvsplitter_chain dispatches on the NAL type through a table at 0x5b1a that \
-                   sends only 19 and 20 to the branch that sets found_first_IDR (the latch at +0xe0), and \
-                   16/17/18/21 only bump a counter, so a CRA or BLA first picture is skipped. Read from that \
-                   image's disassembly, not observed on a set.",
-    },
+    // LG C1, webOS 6.5.3-47, #1166: the splitter's disassembly says IDR-first, but that was never
+    // observed on a C1, so there is no row (EXPERIMENT: a CRA landing is fed; the 4 s watch backstops it).
     // LG CX (OLED55CX6LA), webOS 5.5.0-19, firmware 04.50.90, #1166.
     Exclusion {
         codename: "jhericurl-jervisbay",
@@ -2117,25 +2109,26 @@ mod tests {
         assert_eq!(c, plain);
     }
 
-    /// The C1's row (webOS 6.5.3-47, `kisscurl-koli`) is read from the firmware image, not observed; it
-    /// shares the codename with the two audio rows, which still apply beside it.
+    /// The C1 (webOS 6.5.3-47, `kisscurl-koli`) has no splitter row: the disassembly said IDR-first, but
+    /// no hang was ever observed on a C1, so a CRA landing is fed and only the 4 s watch backstops it.
+    /// It shares the codename with the two audio rows, which still apply.
     #[test]
-    fn dv_first_picture_c1_family_takes_only_an_idr() {
+    fn dv_first_picture_c1_family_has_no_row() {
         let mut c = native_set();
         let applied = apply_exclusions(&mut c, "kisscurl-koli", false, EXCLUSIONS);
-        assert_eq!(c.dv_first_picture, DvFirstPicture::IdrOnly);
-        assert!(applied.iter().any(|a| a == "dv-first-picture=idr"), "{applied:?}");
+        assert_eq!(c.dv_first_picture, DvFirstPicture::AnyIrap);
+        assert!(applied.iter().all(|a| !a.starts_with("dv-first-picture")), "{applied:?}");
         // The audio rows are still there: Opus bounded to stereo, and Vorbis (not announced) takes nothing.
         assert!(applied.iter().any(|a| a == "opus<=2"), "{applied:?}");
         assert!(c.audio_supports("opus", 2) && !c.audio_supports("opus", 6));
         // The codename compares without regard to case.
         let mut d = native_set();
         apply_exclusions(&mut d, "Kisscurl-Koli", false, EXCLUSIONS);
-        assert_eq!(d.dv_first_picture, DvFirstPicture::IdrOnly);
-        // With `nativeaudiowide` the audio rows are skipped and the splitter row is not.
+        assert_eq!(d.dv_first_picture, DvFirstPicture::AnyIrap);
+        // With `nativeaudiowide` the audio rows are skipped and nothing else is left.
         let mut wide = native_set();
-        assert_eq!(apply_exclusions(&mut wide, "kisscurl-koli", true, EXCLUSIONS), ["dv-first-picture=idr"]);
-        assert_eq!(wide.dv_first_picture, DvFirstPicture::IdrOnly);
+        assert!(apply_exclusions(&mut wide, "kisscurl-koli", true, EXCLUSIONS).is_empty());
+        assert_eq!(wide.dv_first_picture, DvFirstPicture::AnyIrap);
     }
 
     #[test]

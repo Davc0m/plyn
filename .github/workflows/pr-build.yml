@@ -7,7 +7,7 @@ jobs:
   build:
     uses: ./.github/workflows/build-package.yml
     with:
-      ref: pr1619build
+      ref: dv-c1-cra-test
       flavor: debug
       telemetry: development
       artifact: pr1619-debug-ipk
