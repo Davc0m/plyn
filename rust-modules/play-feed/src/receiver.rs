@@ -68,7 +68,10 @@ impl Request {
             return None;
         }
         let codec = codec.to_ascii_lowercase();
-        let core = core && dts(&codec);
+        // A plain DTS track has no HD extension to carry, so the core path is the only
+        // passthrough it can use. Build it even when the viewer picked HBR only; `choose` sends
+        // plain DTS there and HD over HBR. A DTS-HD track keeps following the preference.
+        let core = (core || (dts(&codec) && !dts_hd)) && dts(&codec);
         let hbr = hbr && (dts(&codec) || codec == "truehd");
         if !(core || hbr) {
             return None;
