@@ -58,6 +58,22 @@ is not the same as the library being byte-identical), and a fix that KEEPS Dolby
 landing is unestablished. The shipped answer withdraws the declaration and plays the HDR10 base
 layer.
 
+## Measured on a C1 (webOS 6.5.3-47, `kisscurl-koli`), 2026-12-06
+
+The 6.5.3-47 splitter's dispatch reads as IDR-first (above), and the C1 carried a row for it until
+this measurement. Against a Profile 8.1 HEVC film (3840x1608, 23.976 fps, DolbyHdrInfo declared,
+direct play) the row was withdrawn on every landing: the landing keyframe was a CRA, at 0:00 as well
+as after a seek (`dv: withdrawn ... landing keyframe 405.113s is HEVC NAL CRA(21)`), so the viewer got
+the HDR10 base layer. With the row removed, a seek to 762 s landed on a CRA(21) and was FED
+(`ff: AU#0 ... key=true irap=CRA(21)`, `rebase: first post-seek keyframe ... irap=CRA(21)`, `feed v#1 ...
+reply=O`), nothing was withdrawn, the 4 s watch did not fire, the pipeline reported
+`hdrType":"DolbyVision"` and the viewer confirmed the picture and the panel's Dolby Vision. So the
+splitter's disassembly does not say what the firmware does at a CRA landing on a C1: the row was a
+prediction, never an observation, and it cost the C1 Dolby Vision at every start and seek of such
+files. The row is removed; the 4 s watch still backstops a build whose splitter does hang.
+
+One film and one C1 were measured; the CX (5.5.0-19) row stays, because its hang was observed.
+
 ## Original test material and diagnostic export
 
 [The shared fixture generator](../../tests/fixtures/README.md) creates a DV CRA clip and

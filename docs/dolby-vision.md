@@ -33,13 +33,14 @@ as `webos-caps: … answer=unsupported source=webos3`). Device-measured 2026-10-
 access unit and never starts its clock (0:00 forever), and the same build with the declaration
 removed plays. One set measured; webOS 4+ and an unreadable version keep configd's answer.
 
-**On webOS 5.5.0-19 (`jhericurl-jervisbay`) and 6.5.3-47 (`kisscurl-koli`, the LG C1) a Dolby Vision
-play withdraws its declaration at a landing the splitter would skip** (#1166). The 5.5.0-19
+**On webOS 5.5.0-19 (`jhericurl-jervisbay`) a Dolby Vision play withdraws its declaration at a
+landing the splitter would skip** (#1166). The 5.5.0-19
 `libgstdvsplitter.so` (built only when the Load carries the node) lets only an HEVC IDR be the first
 picture after its init or a flush, so a file whose later random access points are CRAs sits on
-Buffering after every seek and every resume (observed on a CX). The 6.5.3-47 image's splitter has the
-same dispatch, read from its disassembly; the hang was not observed on a C1. The shared device
-table (`devcaps::EXCLUSIONS`) declares those two firmwares IDR-first (`Caps::dv_first_picture`); a landing
+Buffering after every seek and every resume (observed on a CX). The 6.5.3-47 image's splitter (the LG
+C1, `kisscurl-koli`) has the same dispatch in its disassembly, but a CRA landing was fed and played in
+Dolby Vision on a C1 (`docs/measurements/issue1166-cra.md`), so the C1 has no row. The shared device
+table (`devcaps::EXCLUSIONS`) declares the CX IDR-first (`Caps::dv_first_picture`); a landing
 keyframe that is not an IDR (the demuxer classifies it, `aq::hevc_irap_not_idr`) is then not fed:
 the Feed's `dv_start` guard (`play-feed/src/dv_start.rs`) holds it and raises a withdrawal (`FeedLoad::dv_landing_due`), and the pump withdraws the route's declaration (`route::withdraw_dv_presentation`: exactly what
 Off would have planned, the probed capability kept) and reloads once at the same target. For a build
@@ -579,8 +580,8 @@ human at the panel, check whether the platform already publishes it.
 - **The IDR-first splitter (#1166).** The NAL-type tables of the 4.10.2 (`b38aedc9`, `4096b724`) and
   6.5.3-47 (`239b3e04`) splitters are read (`docs/measurements/issue1166-cra.md`): 4.10.2 admits 16
   to 21, so a CRA first is accepted and the dev set cannot reproduce the hang; 6.5.3-47 admits only
-  19 and 20, so the C1 has a row. The C1 row is from the disassembly; the hang was not observed on
-  a C1. Still open: the 4 s threshold is unmeasured on any 5.x or 6.x set; the watch reads the
+  19 and 20, but a CRA landing played in Dolby Vision on a C1 (measured 2026-12-06), so the disassembly
+  does not predict the C1 and it has no row. Still open: the 4 s threshold is unmeasured on any 5.x or 6.x set; the watch reads the
   pipeline's 5 Hz position updates (`SHARED.frames`), not presented pictures, so a firmware that
   keeps sending them while presenting nothing is not caught (a listed build is covered by its row);
   the panel's Dolby Vision to HDR10 switch on the withdrawing reload and a PMS video-copy remux

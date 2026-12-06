@@ -400,8 +400,8 @@ pub const EXCLUSIONS: &[Exclusion] = &[
                    Supported' (stereo 44.1/48 kHz and 5.1, with the three header packets fed in-band); \
                    libpf's payload has no key for Vorbis headers.",
     },
-    // LG C1, webOS 6.5.3-47, #1166: the splitter's disassembly says IDR-first, but that was never
-    // observed on a C1, so there is no row (EXPERIMENT: a CRA landing is fed; the 4 s watch backstops it).
+    // LG C1, webOS 6.5.3-47, #1166: NO Dolby Vision splitter row. The splitter's disassembly reads as
+    // IDR-first, but a CRA landing was fed on a C1 and played in Dolby Vision (docs/measurements/issue1166-cra.md).
     // LG CX (OLED55CX6LA), webOS 5.5.0-19, firmware 04.50.90, #1166.
     Exclusion {
         codename: "jhericurl-jervisbay",
@@ -2020,9 +2020,9 @@ mod tests {
         let mut c = native_set();
         let applied = apply_exclusions(&mut c, "kisscurl-koli", false, EXCLUSIONS);
         // The Vorbis row has nothing to take away: the pipeline's list does not feed Vorbis at all. The
-        // third row is the Dolby Vision splitter's (#1166), which takes no audio away.
-        assert_eq!(applied, ["opus<=2", "dv-first-picture=idr"]);
-        assert_eq!(c.dv_first_picture, DvFirstPicture::IdrOnly);
+        // C1 has no Dolby Vision splitter row (#1166): a CRA first picture plays on it.
+        assert_eq!(applied, ["opus<=2"]);
+        assert_eq!(c.dv_first_picture, DvFirstPicture::AnyIrap);
         assert_eq!(c.audio, "aac,ac3,eac3,dts,opus,flac,alac,pcm");
         assert!(c.audio_supports("opus", 2) && !c.audio_supports("opus", 6));
         // Force Direct Play applies no table ceiling, but it holds a measured one.
@@ -2063,21 +2063,12 @@ mod tests {
         assert_eq!(stereo.without(&facet("dts", 2)), stereo);
     }
 
-    /// `native_set()` on a firmware whose Dolby Vision splitter takes only an IDR first: the one
-    /// field a Dolby Vision row moves, and what remains of a family's exclusions once `nativeaudiowide`
-    /// has skipped its audio rows.
-    fn native_set_idr_only() -> Caps {
-        let mut c = native_set();
-        c.dv_first_picture = DvFirstPicture::IdrOnly;
-        c
-    }
-
     #[test]
     fn the_debug_flag_ignores_the_audio_exclusions() {
         let mut c = native_set();
-        // The C1's two audio rows are skipped; its Dolby Vision row (#1166) is not an audio row and stays.
-        assert_eq!(apply_exclusions(&mut c, "kisscurl-koli", true, EXCLUSIONS), ["dv-first-picture=idr"]);
-        assert_eq!(c, native_set_idr_only(), "only the Dolby Vision field moved: the audio table is the set's own");
+        // The C1's audio rows are skipped, and it has no other row: the set keeps its own table.
+        assert!(apply_exclusions(&mut c, "kisscurl-koli", true, EXCLUSIONS).is_empty());
+        assert_eq!(c, native_set(), "nothing moved: the audio table is the set's own");
         assert!(c.audio_supports("opus", 2) && c.forced_feeds_audio_track("opus", 6), "the Opus row was skipped");
         // The sanity half: without the flag the same rows do take Opus away, so the skip is real.
         let mut applied = native_set();
@@ -2150,11 +2141,11 @@ mod tests {
         let applied = apply_exclusions(&mut c, "jhericurl-jervisbay", true, EXCLUSIONS);
         assert_eq!(c.dv_first_picture, DvFirstPicture::IdrOnly);
         assert_eq!(applied, ["dv-first-picture=idr"]);
-        // ... while the audio rows stay skipped by it: the C1 has both kinds, and only its Dolby Vision
-        // row is applied (no `opus<=2`), the audio table being the set's own.
+        // ... while the audio rows stay skipped by it: the C1 has audio rows only (no `opus<=2` here),
+        // the audio table being the set's own.
         let mut k = native_set();
-        assert_eq!(apply_exclusions(&mut k, "kisscurl-koli", true, EXCLUSIONS), ["dv-first-picture=idr"]);
-        assert_eq!(k, native_set_idr_only());
+        assert!(apply_exclusions(&mut k, "kisscurl-koli", true, EXCLUSIONS).is_empty());
+        assert_eq!(k, native_set());
     }
 
     #[test]
@@ -2206,7 +2197,7 @@ mod tests {
         // the codec the row left (stereo Opus).
         let mut c = native_set();
         assert_eq!(apply_gst_decoders(&mut c, &GST_C1.replace("dts_audiodec=290", "dts_audiodec=0")).0, ["dts"]);
-        assert_eq!(apply_exclusions(&mut c, "kisscurl-koli", false, EXCLUSIONS), ["opus<=2", "dv-first-picture=idr"]);
+        assert_eq!(apply_exclusions(&mut c, "kisscurl-koli", false, EXCLUSIONS), ["opus<=2"]);
         let c = c.minus(&[refusal("opus", 2)], "");
         assert_eq!(c.audio, "aac,ac3,eac3,flac,alac,pcm");
     }
