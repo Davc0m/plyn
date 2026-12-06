@@ -141,6 +141,7 @@ impl FeedOpenRequest {
                 path: source.path,
                 video_codec: route::stream_vcodec(ps),
                 audio_codec,
+                dts_hd: route::stream_dts_hd(ps),
                 pcm_is_lossy: truehd_fallback || route::stream_pcm_is_lossy(ps),
                 receiver_core,
                 receiver_hbr,

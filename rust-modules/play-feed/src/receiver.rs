@@ -17,14 +17,25 @@ impl Mode {
     }
 }
 
-pub(crate) fn choose(codec: &str, dts_core: bool, hbr: bool, output: &str, leased: bool) -> Mode {
+pub(crate) fn choose(
+    codec: &str,
+    dts_hd: bool,
+    dts_core: bool,
+    hbr: bool,
+    output: &str,
+    leased: bool,
+) -> Mode {
     use plx_os::tv::sound::{arc_output, receiver_output};
     match (codec, hbr && leased && arc_output(output)) {
-        ("dts" | "dca" | "dtshd" | "dtsma", true) => Mode::HbrDts,
+        // Only a DTS track with an HD extension goes over the HBR carrier. A plain DTS core has
+        // no extension stream, and the 192 kHz/8-channel carrier is silent for it.
+        ("dts" | "dca", true) if dts_hd => Mode::HbrDts,
+        ("dtshd" | "dtsma", true) => Mode::HbrDts,
         ("truehd", true) => Mode::HbrTrueHd,
         ("dts" | "dca" | "dtshd" | "dtsma", false) if dts_core && receiver_output(output) => {
             Mode::DtsCore
         }
+        ("dts" | "dca", _) if dts_core && receiver_output(output) => Mode::DtsCore,
         _ => Mode::Standard,
     }
 }
@@ -35,6 +46,7 @@ pub(crate) fn dts(codec: &str) -> bool {
 
 pub(crate) struct Request {
     codec: String,
+    dts_hd: bool,
     core_load: Option<std::ffi::CString>,
     hbr_load: Option<std::ffi::CString>,
     pub(crate) carrier: Option<crate::receiver_carrier::SessionCarrier>,
@@ -43,6 +55,7 @@ pub(crate) struct Request {
 impl Request {
     pub(crate) fn new(
         codec: &str,
+        dts_hd: bool,
         core: bool,
         hbr: bool,
         rate: i32,
@@ -68,6 +81,7 @@ impl Request {
         let carrier = hbr_load.as_ref().map(|_| Default::default());
         Some(Self {
             codec,
+            dts_hd,
             core_load,
             hbr_load,
             carrier,
@@ -80,6 +94,7 @@ impl Request {
             && self.carrier.as_ref().is_some_and(|carrier| carrier.arm());
         let mode = choose(
             &self.codec,
+            self.dts_hd,
             self.core_load.is_some(),
             self.hbr_load.is_some(),
             &output,
@@ -347,40 +362,60 @@ mod tests {
 
     #[test]
     fn gates_by_format_output_and_the_lease() {
+        // Plain DTS: core path only, never the HBR carrier.
         assert_eq!(
-            choose("dts", false, false, "external_arc", true),
+            choose("dts", false, false, false, "external_arc", true),
             Mode::Standard
         );
         assert_eq!(
-            choose("dts", true, true, "external_arc_sound_alive", false),
+            choose("dts", false, true, true, "external_arc_sound_alive", false),
             Mode::DtsCore
         );
         assert_eq!(
-            choose("dts", true, true, "external_optical", true),
+            choose("dts", false, true, true, "external_optical", true),
             Mode::DtsCore
         );
         assert_eq!(
-            choose("dts", true, true, "tv_speaker", true),
+            choose("dts", false, true, true, "tv_speaker", true),
             Mode::Standard
         );
         assert_eq!(
-            choose("dts", false, true, "external_arc_sound_alive", true),
+            choose("dts", false, false, true, "external_arc_sound_alive", true),
+            Mode::Standard,
+            "no core path and no HD extension: the app decodes it"
+        );
+        assert_eq!(
+            choose("dts", false, true, true, "external_arc_sound_alive", true),
+            Mode::DtsCore,
+            "a plain DTS track keeps the core path even with HBR enabled"
+        );
+        // DTS-HD: HBR when the lease is held, core otherwise.
+        assert_eq!(
+            choose("dts", true, false, true, "external_arc_sound_alive", true),
             Mode::HbrDts
         );
         assert_eq!(
-            choose("truehd", true, true, "external_arc_sound_mode_sync", true),
+            choose("dtshd", true, false, true, "external_arc_sound_alive", true),
+            Mode::HbrDts
+        );
+        assert_eq!(
+            choose("dts", true, true, true, "external_arc_sound_alive", false),
+            Mode::DtsCore
+        );
+        assert_eq!(
+            choose("truehd", false, true, true, "external_arc_sound_mode_sync", true),
             Mode::HbrTrueHd
         );
         assert_eq!(
-            choose("truehd", true, true, "external_arc", false),
+            choose("truehd", false, true, true, "external_arc", false),
             Mode::Standard
         );
         assert_eq!(
-            choose("truehd", true, true, "external_optical", true),
+            choose("truehd", false, true, true, "external_optical", true),
             Mode::Standard
         );
         assert_eq!(
-            choose("ac3", true, true, "external_arc", true),
+            choose("ac3", false, true, true, "external_arc", true),
             Mode::Standard
         );
     }

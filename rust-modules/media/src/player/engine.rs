@@ -4183,7 +4183,7 @@ mod pcm_info_tests {
     #[test]
     fn a_resampled_hi_res_track_declares_the_tables_rate_and_a_32_bit_sample() {
         let track = |rate: i64, bits: i64| crate::route::CarriedAudio {
-            sid: 7, ordinal: 4, codec: "flac".into(), channels: 2,
+            sid: 7, ordinal: 4, codec: "flac".into(), dts_hd: false, channels: 2,
             can_normalize_loudness: false, immersive: false, sample_rate: rate, bit_depth: bits,
         };
         for (rate, bits, khz, never) in [(96_000, 24, "48", ["96", "192", "88.2"]), (192_000, 24, "48", ["96", "192", "88.2"]), (88_200, 16, "44.1", ["96", "192", "88.2"])] {
@@ -4284,7 +4284,7 @@ mod pcm_info_tests {
         crate::route::set_carried_audio_for_test(
             &mut ps,
             crate::route::CarriedAudio {
-                sid: 7, ordinal: 1, codec: "dts".into(), channels: 2,
+                sid: 7, ordinal: 1, codec: "dts".into(), dts_hd: false, channels: 2,
                 can_normalize_loudness: false, immersive: false, sample_rate: 48_000, bit_depth: 0,
             },
         );
@@ -4648,7 +4648,7 @@ mod sink_envelope_tests {
         crate::route::set_carried_audio_for_test(
             &mut ps,
             crate::route::CarriedAudio {
-                sid: 7, ordinal: 1, codec: "flac".into(), channels: 2,
+                sid: 7, ordinal: 1, codec: "flac".into(), dts_hd: false, channels: 2,
                 can_normalize_loudness: false, immersive: false, sample_rate: 44_100, bit_depth: 16,
             },
         );
@@ -5675,7 +5675,7 @@ mod pcm_stack_wiring_tests {
         crate::route::set_carried_audio_for_test(
             &mut ps,
             crate::route::CarriedAudio {
-                sid: 7, ordinal: 1, codec: "flac".into(), channels: 2,
+                sid: 7, ordinal: 1, codec: "flac".into(), dts_hd: false, channels: 2,
                 can_normalize_loudness: false, immersive: false, sample_rate: 48_000, bit_depth: 16,
             },
         );
@@ -5720,7 +5720,7 @@ mod pcm_stack_wiring_tests {
         crate::route::set_carried_audio_for_test(
             ps,
             crate::route::CarriedAudio {
-                sid: 7, ordinal: 1, codec: "flac".into(), channels: 2,
+                sid: 7, ordinal: 1, codec: "flac".into(), dts_hd: false, channels: 2,
                 can_normalize_loudness: false, immersive: false, sample_rate: 48_000, bit_depth: 16,
             },
         );

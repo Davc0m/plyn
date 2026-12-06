@@ -1027,7 +1027,7 @@ mod backend_offer_session_tests {
         });
         session.selection_known = true;
         session.cur_audio = Some(CarriedAudio {
-            sid: 72, ordinal: 1, codec: "pcm".into(), channels: 2,
+            sid: 72, ordinal: 1, codec: "pcm".into(), dts_hd: false, channels: 2,
             can_normalize_loudness: false, immersive: false, sample_rate: 0, bit_depth: 0,
         });
         session.cur_sub_sid = 81;
@@ -5790,6 +5790,7 @@ pub fn arm_auto_fixture(
             dv_decision: plx_data::metadata::DvDecision::NONE,
             audio: Some(CarriedAudio {
                 codec: "aac".into(),
+                dts_hd: false,
                 ..CarriedAudio::named(0, -1)
             }),
             audio_converted: false,
@@ -7844,6 +7845,12 @@ pub fn stream_vcodec(ps: &PlaybackSession) -> String {
 pub fn stream_acodec(ps: &PlaybackSession) -> String {
     ps.stream_acodec.clone()
 }
+
+/// Whether the carried track is DTS with an HD extension (DTS-HD MA/HRA, DTS:X). The receiver
+/// route sends only those over the HBR carrier; a plain DTS core must stay on the core path.
+pub fn stream_dts_hd(ps: &PlaybackSession) -> bool {
+    ps.cur_audio.as_ref().is_some_and(|a| a.dts_hd)
+}
 /// The carried audio track when it is the codec the stream declares, in any spelling of it
 /// (`devcaps::audio_codec_id`: PMS's `dca` is the pipeline's `dts`), else `None`. A native track
 /// switch moves only `stream_acodec`, so a switch between two tracks of one codec and different widths
@@ -8213,7 +8220,7 @@ mod pcm_format_tests {
 
     fn flac(channels: i64, rate: i64, bits: i64) -> CarriedAudio {
         CarriedAudio {
-            sid: 7, ordinal: 4, codec: "flac".into(), channels,
+            sid: 7, ordinal: 4, codec: "flac".into(), dts_hd: false, channels,
             can_normalize_loudness: false, immersive: false, sample_rate: rate, bit_depth: bits,
         }
     }
@@ -8232,7 +8239,7 @@ mod pcm_format_tests {
     /// spelling (`pcm_s24le`) need not equal the codec id (`pcm`), only canonicalise to it.
     #[test]
     fn alac_and_lpcm_declare_the_same_shape_as_flac() {
-        let track = |codec: &str, channels, rate, bits| CarriedAudio { codec: codec.into(), ..flac(channels, rate, bits) };
+        let track = |codec: &str, channels, rate, bits| CarriedAudio { codec: codec.into(), dts_hd: false, ..flac(channels, rate, bits) };
         assert_eq!(pcm_format_of(Some(&track("alac", 2, 44_100, 16)), "alac"),
             Ok(PcmFormat { sample_rate: 44_100, bits: 16, channels: 2, source_rate: 44_100 }));
         assert_eq!(pcm_format_of(Some(&track("alac", 2, 48_000, 24)), "alac"),
@@ -8274,7 +8281,7 @@ mod pcm_format_tests {
         assert!(shape(2, 0, 24).is_err());
         assert!(shape(2, 11_025, 16).is_err());
         // ALAC and LPCM, whatever the spelling of the codec
-        let track = |codec: &str, rate| CarriedAudio { codec: codec.into(), ..flac(2, rate, 24) };
+        let track = |codec: &str, rate| CarriedAudio { codec: codec.into(), dts_hd: false, ..flac(2, rate, 24) };
         for (spelling, id) in [("alac", "alac"), ("pcm_s24le", "pcm"), ("pcm_s32be", "pcm"), ("pcm_s16le", "pcm")] {
             assert_eq!(pcm_format_of(Some(&track(spelling, 96_000)), id), fmt(48_000, 32, 2, 96_000), "{spelling}");
         }
@@ -8327,7 +8334,7 @@ mod pcm_format_tests {
         use plx_os::devcaps::{AppLossy, Caps};
         let measured = Caps { app_lossy: AppLossy::Measured, ..Caps::assumed() };
         let native_row = Caps { audio: "aac,ac3,eac3,dts".into(), audio_channels: [("dts".into(), 6)].into(), ..measured.clone() };
-        let dts = |channels: i64| CarriedAudio { codec: "dca".into(), ..flac(channels, 48_000, 0) };
+        let dts = |channels: i64| CarriedAudio { codec: "dca".into(), dts_hd: false, ..flac(channels, 48_000, 0) };
         let shape = |caps: &Caps, forced: bool, channels: i64| {
             let mut ps = PlaybackSession::IDLE;
             ps.direct_play_mode = if forced { DirectPlayMode::Forced } else { DirectPlayMode::Auto };
@@ -8361,7 +8368,7 @@ mod pcm_format_tests {
         ps.begin_attempt(std::sync::Arc::new(Caps::assumed().with_app_lossy()));
         set_stream_codecs(&mut ps, "h264", "vorbis");
         let vorbis = |rate| CarriedAudio {
-            sid: 5, ordinal: 1, codec: "vorbis".into(), channels: 2,
+            sid: 5, ordinal: 1, codec: "vorbis".into(), dts_hd: false, channels: 2,
             can_normalize_loudness: false, immersive: false, sample_rate: rate, bit_depth: 0,
         };
         set_carried_audio_for_test(&mut ps, vorbis(44_100));
@@ -8384,7 +8391,7 @@ mod pcm_format_tests {
                 ps.direct_play_mode = DirectPlayMode::Forced;
                 ps.begin_attempt(measured.clone());
                 set_stream_codecs(&mut ps, "h264", declared);
-                set_carried_audio_for_test(&mut ps, CarriedAudio { codec: carried.into(), ..flac(channels, 48_000, 0) });
+                set_carried_audio_for_test(&mut ps, CarriedAudio { codec: carried.into(), dts_hd: false, ..flac(channels, 48_000, 0) });
                 let what = format!("{declared}/{carried} {channels}ch");
                 assert_eq!(stream_achannels(&ps), channels, "{what}");
                 assert_eq!(stream_pcm_is_lossy(&ps), decoded, "{what}");
@@ -8406,7 +8413,7 @@ mod pcm_format_tests {
         ps.begin_attempt(std::sync::Arc::new(caps));
         set_stream_codecs(&mut ps, "h264", "opus");
         if let Some((codec, channels)) = carried {
-            set_carried_audio_for_test(&mut ps, CarriedAudio { codec: codec.into(), ..flac(channels, 48_000, 0) });
+            set_carried_audio_for_test(&mut ps, CarriedAudio { codec: codec.into(), dts_hd: false, ..flac(channels, 48_000, 0) });
         }
         if transcoding {
             install_transcode_for_test(&mut ps, true, false);
@@ -14913,6 +14920,7 @@ fn test_original_candidate(subtitle_ordinal: Option<i32>) -> AutoOriginalCandida
             sid: 42,
             ordinal: 1,
             codec: "eac3".into(),
+            dts_hd: false,
             channels: 6,
             can_normalize_loudness: false,
             immersive: true,
@@ -14958,6 +14966,7 @@ pub fn enhancement_test_session(route: EnhTestFixture) -> (PlaybackSession, Serv
         sid: 501,
         ordinal: 1,
         codec: "ac3".into(),
+        dts_hd: false,
         channels: 2,
         can_normalize_loudness: capable,
         immersive: false,

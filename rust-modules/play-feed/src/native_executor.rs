@@ -404,7 +404,7 @@ pub fn launch_native_open(
             // switch_audio_native), which respawns this thread with the new value.
             let acodec = std::mem::take(&mut open.audio_codec);
             let receiver = crate::receiver::Request::new(
-                &acodec, open.receiver_core, open.receiver_hbr,
+                &acodec, open.dts_hd, open.receiver_core, open.receiver_hbr,
                 shared.applied_rate_permille.load(Ordering::Relaxed),
                 &payload_c,
             );

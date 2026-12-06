@@ -181,6 +181,8 @@ pub struct OpenStream {
     pub path: String,
     pub video_codec: String,
     pub audio_codec: String,
+    /// DTS family only: the track carries an HD extension, not just the core.
+    pub dts_hd: bool,
     pub pcm_is_lossy: bool,
     pub receiver_core: bool,
     pub receiver_hbr: bool,

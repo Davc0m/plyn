@@ -194,6 +194,9 @@ pub struct CarriedAudio {
     /// on a direct play. `-1` mirrors the pre-refactor "unknown" sentinel.
     pub ordinal: i32,
     pub codec: String,
+    /// DTS family only: the track carries an HD extension (`ma`, `hd`, `hra`, DTS:X), not just
+    /// the core. The receiver route needs it: plain DTS must take the core path, HD may take HBR.
+    pub dts_hd: bool,
     pub channels: i64,
     /// PMS 1.43.4+ Plex Pass: can the server honor `boostDialog`/`normalizeLoudness` for this
     /// track (issue #266; wire field is `plex::Stream::can_normalize_loudness`).
@@ -205,6 +208,21 @@ pub struct CarriedAudio {
     /// above the table is resampled to 48 or 44.1 kHz, S32; `route::pcm_format_of`). 0 = not said, and the Load refuses.
     pub sample_rate: i64,
     pub bit_depth: i64,
+}
+
+/// Whether a DTS-family stream carries an HD extension. PMS keeps the core codec (`dts`/`dca`)
+/// for every DTS variant and puts the extension in `profile` (`ma`, `hd`, `hra`, `dts:x`).
+fn dts_family_is_hd(s: &plx_data::metadata::Stream) -> bool {
+    if !matches!(s.codec.to_lowercase().as_str(), "dts" | "dca") {
+        return false;
+    }
+    let profile = s.profile.to_ascii_lowercase();
+    profile.contains("ma")
+        || profile.contains("hd")
+        || profile.contains("hra")
+        || profile.contains("dts:x")
+        || profile.contains("dtsx")
+        || profile == "x"
 }
 
 impl CarriedAudio {
@@ -219,6 +237,7 @@ impl CarriedAudio {
             // PMS ids are lowercase already, and a stray capital must not make a recovery's Load
             // payload disagree with the direct play it restores.
             codec: s.codec.to_lowercase(),
+            dts_hd: dts_family_is_hd(s),
             channels: s.channels,
             can_normalize_loudness: s.can_normalize_loudness,
             immersive: s.has_atmos(),
@@ -237,6 +256,7 @@ impl CarriedAudio {
             sid,
             ordinal,
             codec: String::new(),
+            dts_hd: false,
             channels: 0,
             can_normalize_loudness: false,
             immersive: false,

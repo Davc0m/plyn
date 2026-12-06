@@ -316,7 +316,7 @@ impl FlightRig {
     /// failed-open ladder's facts read ([`stream_audio`]). The rig's own route declares AC3.
     pub(crate) fn declare_audio(ps: &mut PlaybackSession, codec: &str, channels: i64) {
         ps.stream_acodec = codec.into();
-        ps.cur_audio = Some(CarriedAudio { codec: codec.into(), channels, ..CarriedAudio::named(960_002, 1) });
+        ps.cur_audio = Some(CarriedAudio { codec: codec.into(), dts_hd: false, channels, ..CarriedAudio::named(960_002, 1) });
     }
 
     /// Declare the video the playing route feeds the pipeline, as the plan of a direct play of a
@@ -340,7 +340,7 @@ impl FlightRig {
     /// [`FlightRig::offer_original`] whose candidate carries `codec` with `channels` channels (the
     /// audio of the stream the Original would feed), where the offer's own default is E-AC-3 5.1.
     pub(crate) fn offer_original_carrying(ps: &mut PlaybackSession, direct: bool, codec: &str, channels: i64) {
-        let audio = CarriedAudio { codec: codec.into(), channels, ..CarriedAudio::named(960_002, 1) };
+        let audio = CarriedAudio { codec: codec.into(), dts_hd: false, channels, ..CarriedAudio::named(960_002, 1) };
         ps.auto_original = Some(AutoOriginalCandidate { direct, audio: Some(audio), ..test_original_candidate(None) });
     }
 

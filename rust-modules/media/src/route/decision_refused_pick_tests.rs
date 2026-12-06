@@ -31,7 +31,7 @@ fn japanese_eac3() -> AudioMemo {
 }
 
 fn eac3(sid: i64, ordinal: i32) -> CarriedAudio {
-    CarriedAudio { sid, ordinal, codec: "eac3".into(), channels: 6, can_normalize_loudness: false, immersive: false, sample_rate: 0, bit_depth: 0 }
+    CarriedAudio { sid, ordinal, codec: "eac3".into(), dts_hd: false, channels: 6, can_normalize_loudness: false, immersive: false, sample_rate: 0, bit_depth: 0 }
 }
 
 /// One playing episode of [`SHOW`] on the rig's loopback server, under a seated profile.
@@ -406,7 +406,7 @@ fn an_accepted_rebuild_does_not_overwrite_a_newer_in_place_pick() {
 fn an_accepted_rebuild_does_not_overwrite_a_newer_native_audio_pick() {
     let mut lane = Lane::start(FlightRig::start_direct);
     let spanish = AudioMemo { lang: "spa".into(), codec: "dts".into(), ..japanese_eac3() };
-    let dts = CarriedAudio { codec: "dts".into(), channels: 6, ..eac3(36_016, 2) };
+    let dts = CarriedAudio { codec: "dts".into(), dts_hd: false, channels: 6, ..eac3(36_016, 2) };
     assert!(commit_audio_pick(&mut lane.ps, dts, Some(spanish)));
     assert_eq!(lane.remembered(), None, "the conversion's pick waits for its claim");
     assert!(commit_audio_pick(&mut lane.ps, eac3(36_017, 3), Some(japanese_eac3())));
