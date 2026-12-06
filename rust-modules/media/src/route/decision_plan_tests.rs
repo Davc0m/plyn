@@ -161,6 +161,7 @@ fn apply_plan_installs_contract_outcome_audio() {
         sid: 31,
         ordinal: 2,
         codec: "truehd".into(),
+        dts_hd: false,
         channels: 8,
         can_normalize_loudness: true,
         immersive: false,

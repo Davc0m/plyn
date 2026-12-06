@@ -24,6 +24,7 @@ fn track(sid: i64, ordinal: i32, codec: &str, channels: i64, capable: bool, imme
         sid,
         ordinal,
         codec: codec.into(),
+        dts_hd: false,
         channels,
         can_normalize_loudness: capable,
         immersive,
@@ -1454,7 +1455,7 @@ fn a_direct_played_dv_profile_5_never_rebuilds_as_a_plain_remux() {
 
 #[test]
 fn a_remux_that_cannot_be_asked_for_codecs_guesses_what_the_server_would_send() {
-    let a = |c: &str, ch| CarriedAudio { codec: c.into(), channels: ch, ..a1() };
+    let a = |c: &str, ch| CarriedAudio { codec: c.into(), dts_hd: false, channels: ch, ..a1() };
     assert_eq!(remux_output_acodec(&plx_os::devcaps::caps(), false, Some(&a("ac3", 2)), "truehd"), "ac3");
     assert_eq!(remux_output_acodec(&plx_os::devcaps::caps(), false, Some(&a("eac3", 6)), "truehd"), "eac3");
     // a carried track the profile cannot admit is converted to its first target
@@ -1473,7 +1474,7 @@ fn a_remux_guess_follows_the_session_profiles_dts_bound() {
     let mut caps = plx_os::devcaps::Caps::assumed();
     caps.audio.push_str(",dts");
     caps.audio_channels.insert("dts".into(), 6);
-    let a = |ch| CarriedAudio { codec: "dca".into(), channels: ch, ..a1() };
+    let a = |ch| CarriedAudio { codec: "dca".into(), dts_hd: false, channels: ch, ..a1() };
     assert!(plx_plex::plex::is_dp_audio_track_with(&caps, "dca", 8, 48000), "control: the direct-play ask admits the core");
     assert_eq!(remux_output_acodec(&caps, false, Some(&a(8)), "dca"), "ac3");
     assert_eq!(remux_output_acodec(&caps, false, Some(&a(6)), "dca"), "dca");

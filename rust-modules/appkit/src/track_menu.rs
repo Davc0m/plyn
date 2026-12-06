@@ -2919,6 +2919,7 @@ mod tests {
                         sid: 20,
                         ordinal: 1,
                         codec: "eac3".into(),
+                        dts_hd: false,
                         channels: 8,
                         can_normalize_loudness: true,
                         immersive: true,
